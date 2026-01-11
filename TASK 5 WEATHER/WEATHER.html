@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Enhanced Weather App</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            transition: background 0.5s ease;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            width: 340px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+        }
+
+        h1 {
+            margin-bottom: 5px;
+        }
+
+        .time {
+            font-size: 14px;
+            color: gray;
+            margin-bottom: 15px;
+        }
+
+        input {
+            padding: 10px;
+            width: 90%;
+            font-size: 16px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            margin-top: 12px;
+            padding: 10px;
+            width: 100%;
+            font-size: 16px;
+            background: #4a6cf7;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #3657db;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+
+        .icon {
+            font-size: 45px;
+            margin: 10px 0;
+        }
+
+        .advice {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #444;
+        }
+
+        .error {
+            color: red;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h1>Weather App</h1>
+        <div class="time" id="time"></div>
+
+        <input type="text" id="city" placeholder="Enter city name">
+        <button onclick="showWeather()">Check Weather</button>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function updateTime() {
+            let now = new Date();
+            document.getElementById("time").innerText =
+                now.toDateString() + " | " + now.toLocaleTimeString();
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        function showWeather() {
+            let cityInput = document.getElementById("city").value.trim();
+            let city = cityInput.toLowerCase();
+            let result = document.getElementById("result");
+
+            if (city === "") {
+                result.innerHTML = "<div class='error'>Please enter a city name</div>";
+                return;
+            }
+
+            let weather, temp, icon, advice, bg;
+
+            let hour = new Date().getHours();
+            let night = hour >= 18 || hour <= 6;
+
+            if (city === "pune") {
+                weather = "Sunny";
+                temp = "28°C";
+                icon = "☀️";
+                advice = "Stay hydrated and wear sunglasses.";
+                bg = night
+                    ? "linear-gradient(to right, #232526, #414345)"
+                    : "linear-gradient(to right, #fceabb, #f8b500)";
+            }
+            else if (city === "mumbai") {
+                weather = "Humid";
+                temp = "30°C";
+                icon = "🌤️";
+                advice = "Light clothes recommended. Stay cool.";
+                bg = night
+                    ? "linear-gradient(to right, #141E30, #243B55)"
+                    : "linear-gradient(to right, #89f7fe, #66a6ff)";
+            }
+            else if (city === "delhi") {
+                weather = "Cloudy";
+                temp = "25°C";
+                icon = "☁️";
+                advice = "Weather looks calm today.";
+                bg = night
+                    ? "linear-gradient(to right, #2c3e50, #4ca1af)"
+                    : "linear-gradient(to right, #d7d2cc, #304352)";
+            }
+            else {
+                weather = "Clear";
+                temp = "27°C";
+                icon = "🌈";
+                advice = "Have a great day!";
+                bg = night
+                    ? "linear-gradient(to right, #000428, #004e92)"
+                    : "linear-gradient(to right, #74ebd5, #acb6e5)";
+            }
+
+            document.body.style.background = bg;
+
+            result.innerHTML =
+                "<div class='icon'>" + icon + "</div>" +
+                "<b>" + cityInput.toUpperCase() + "</b><br>" +
+                "Temperature: " + temp + "<br>" +
+                "Condition: " + weather +
+                "<div class='advice'>" + advice + "</div>";
+        }
+    </script>
+
+</body>
+</html>
+
